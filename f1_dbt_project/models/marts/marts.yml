@@ -1,0 +1,198 @@
+version: 2
+
+models:
+  - name: dim_circuits
+    description: Dimension table with one row per circuit.
+    columns:
+      - name: circuit_id
+        tests:
+          - not_null
+          - unique
+      - name: circuit_name
+        tests:
+          - not_null
+      - name: country
+        tests:
+          - not_null
+
+  - name: dim_constructors
+    description: Dimension table with one row per constructor/team.
+    columns:
+      - name: constructor_id
+        tests:
+          - not_null
+          - unique
+      - name: constructor_name
+        tests:
+          - not_null
+      - name: nationality
+        tests:
+          - not_null
+
+  - name: dim_drivers
+    description: Dimension table with one row per driver.
+    columns:
+      - name: driver_id
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests:
+          - not_null
+      - name: nationality
+        tests:
+          - not_null
+
+  - name: dim_status
+    description: Dimension table with one row per result status.
+    columns:
+      - name: status_id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - not_null
+
+  - name: dim_races
+    description: Dimension table with one row per race.
+    columns:
+      - name: race_id
+        tests:
+          - not_null
+          - unique
+      - name: race_year
+        tests:
+          - not_null
+      - name: race_round
+        tests:
+          - not_null
+      - name: circuit_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_circuits')
+              field: circuit_id
+      - name: race_name
+        tests:
+          - not_null
+      - name: race_date
+        tests:
+          - not_null
+
+  - name: fct_results
+    description: Fact table with one row per driver per race result.
+    columns:
+      - name: result_id
+        tests:
+          - not_null
+          - unique
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_drivers')
+              field: driver_id
+      - name: constructor_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_constructors')
+              field: constructor_id
+      - name: status_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_status')
+              field: status_id
+      - name: position_order
+        tests:
+          - not_null
+      - name: points
+        tests:
+          - not_null
+
+  - name: fct_lap_times
+    description: Fact table with one row per driver per race per lap.
+    columns:
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_drivers')
+              field: driver_id
+      - name: lap_number
+        tests:
+          - not_null
+      - name: lap_position
+        tests:
+          - not_null
+      - name: lap_ms
+        tests:
+          - not_null
+
+  - name: fct_pit_stops
+    description: Fact table with one row per pit stop.
+    columns:
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_drivers')
+              field: driver_id
+      - name: stop_number
+        tests:
+          - not_null
+      - name: lap_number
+        tests:
+          - not_null
+      - name: pit_stop_ms
+        tests:
+          - not_null
+
+  - name: fct_qualifying
+    description: Fact table with one row per driver per race qualifying result.
+    columns:
+      - name: qualifying_id
+        tests:
+          - not_null
+          - unique
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_drivers')
+              field: driver_id
+      - name: constructor_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_constructors')
+              field: constructor_id
+      - name: qualifying_position
+        tests:
+          - not_null

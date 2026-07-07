@@ -1,0 +1,250 @@
+version: 2
+
+models:
+  - name: stg_circuits
+    description: Cleaned circuit data from raw_circuits.
+    columns:
+      - name: circuit_id
+        tests:
+          - not_null
+          - unique
+      - name: circuit_ref
+        tests:
+          - not_null
+      - name: circuit_name
+        tests:
+          - not_null
+      - name: country
+        tests:
+          - not_null
+
+  - name: stg_constructors
+    description: Cleaned constructor/team data from raw_constructors.
+    columns:
+      - name: constructor_id
+        tests:
+          - not_null
+          - unique
+      - name: constructor_ref
+        tests:
+          - not_null
+      - name: constructor_name
+        tests:
+          - not_null
+      - name: nationality
+        tests:
+          - not_null
+
+  - name: stg_drivers
+    description: Cleaned driver data from raw_drivers.
+    columns:
+      - name: driver_id
+        tests:
+          - not_null
+          - unique
+      - name: driver_ref
+        tests:
+          - not_null
+      - name: first_name
+        tests:
+          - not_null
+      - name: last_name
+        tests:
+          - not_null
+      - name: nationality
+        tests:
+          - not_null
+
+  - name: stg_races
+    description: Cleaned race calendar data from raw_races.
+    columns:
+      - name: race_id
+        tests:
+          - not_null
+          - unique
+      - name: race_year
+        tests:
+          - not_null
+      - name: race_round
+        tests:
+          - not_null
+      - name: circuit_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_circuits')
+              field: circuit_id
+      - name: race_name
+        tests:
+          - not_null
+      - name: race_date
+        tests:
+          - not_null
+
+  - name: stg_status
+    description: Cleaned result status data from raw_status.
+    columns:
+      - name: status_id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - not_null
+
+  - name: stg_results
+    description: Cleaned final race result data from raw_results.
+    columns:
+      - name: result_id
+        tests:
+          - not_null
+          - unique
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_drivers')
+              field: driver_id
+      - name: constructor_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_constructors')
+              field: constructor_id
+      - name: status_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_status')
+              field: status_id
+      - name: position_order
+        tests:
+          - not_null
+      - name: points
+        tests:
+          - not_null
+
+  - name: stg_lap_times
+    description: Cleaned lap time data from raw_lap_times.
+    columns:
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_drivers')
+              field: driver_id
+      - name: lap_number
+        tests:
+          - not_null
+      - name: lap_position
+        tests:
+          - not_null
+      - name: lap_ms
+        tests:
+          - not_null
+
+  - name: stg_pit_stops
+    description: Cleaned pit stop data from raw_pit_stops.
+    columns:
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_drivers')
+              field: driver_id
+      - name: stop_number
+        tests:
+          - not_null
+      - name: lap_number
+        tests:
+          - not_null
+      - name: pit_stop_ms
+        tests:
+          - not_null
+
+  - name: stg_qualifying
+    description: Cleaned qualifying data from raw_qualifying.
+    columns:
+      - name: qualifying_id
+        tests:
+          - not_null
+          - unique
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_drivers')
+              field: driver_id
+      - name: constructor_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_constructors')
+              field: constructor_id
+      - name: qualifying_position
+        tests:
+          - not_null
+
+  - name: stg_driver_standing
+    description: Cleaned driver championship standings.
+    columns:
+      - name: driver_standings_id
+        tests:
+          - not_null
+          - unique
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_drivers')
+              field: driver_id
+
+  - name: stg_constructor_standing
+    description: Cleaned constructor championship standings.
+    columns:
+      - name: constructor_standings_id
+        tests:
+          - not_null
+          - unique
+      - name: race_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: constructor_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_constructors')
+              field: constructor_id

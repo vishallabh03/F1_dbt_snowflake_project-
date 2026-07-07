@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    database: F1_ANALYTICS
+    schema: RAW
+    tables:
+      - name: raw_results
+        identifier: RAW_RESULTS
+      - name: raw_drivers
+        identifier: RAW_DRIVERS
+      - name: raw_constructors
+        identifier: RAW_CONSTRUCTORS
+      - name: raw_circuits
+        identifier: RAW_CIRCUITS
+      - name: raw_races
+        identifier: RAW_RACES
+      - name: raw_qualifying
+        identifier: RAW_QUALIFYING
+      - name: raw_lap_times
+        identifier: RAW_LAP_TIMES
+      - name: raw_pit_stops
+        identifier: RAW_PIT_STOPS
+      - name: raw_driver_standings
+        identifier: RAW_DRIVER_STANDINGS
+      - name: raw_constructor_standings
+        identifier: RAW_CONSTRUCTOR_STANDINGS
+      - name: raw_status
+        identifier: RAW_STATUS

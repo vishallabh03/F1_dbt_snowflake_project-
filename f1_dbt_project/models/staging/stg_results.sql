@@ -1,0 +1,20 @@
+SELECT
+    TRY_TO_NUMBER(RESULT_ID) AS result_id,
+    TRY_TO_NUMBER(RACE_ID) AS race_id,
+    TRY_TO_NUMBER(DRIVER_ID) AS driver_id,
+    TRY_TO_NUMBER(CONSTRUCTOR_ID) AS constructor_id,
+    TRY_TO_NUMBER(NUMBER) AS car_number,
+    TRY_TO_NUMBER(GRID) AS grid_position,
+    TRY_TO_NUMBER(POSITION) AS finish_position,
+    POSITION_TEXT AS position_text,
+    TRY_TO_NUMBER(POSITION_ORDER) AS position_order,
+    TRY_TO_DOUBLE(POINTS) AS points,
+    TRY_TO_NUMBER(LAPS) AS laps_completed,
+    TIME AS result_time,
+    TRY_TO_NUMBER(MILLISECONDS) AS result_ms,
+    TRY_TO_NUMBER(FASTEST_LAP) AS fastest_lap,
+    TRY_TO_NUMBER(RANK) AS fastest_lap_rank,
+    FASTEST_LAP_TIME AS fastest_lap_time,
+    TRY_TO_DOUBLE(FASTEST_LAP_SPEED) AS fastest_lap_speed,
+    TRY_TO_NUMBER(STATUS_ID) AS status_id
+FROM {{ source('raw', 'raw_results') }}
